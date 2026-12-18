@@ -63,6 +63,8 @@ def main():
                 on = ["(by design: %s)" % why]
         if f.endswith(("lib.sh", "scenario.sh", "session.sh", "ensure_session.sh")) or "example" in name and "set_variables" in name:
             off = off or ["(helper, used by the scripts)"]; on = on or ["(helper, used by the scripts)"]
+        if f == "sync.sh":
+            off = off or ["(the portal's copy, identical in every repo)"]; on = on or ["(the portal's copy, identical in every repo)"]
         rows.append((f, off, on))
     for f, off, on in rows:
         if missing and off and on:

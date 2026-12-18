@@ -25,6 +25,7 @@ LIBRARIES = {"el_client.py"}
 def tracked():
     out = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
     return [f for f in out if f.endswith((".sh", ".py")) and not f.startswith(("tests/", "tools/", ".claude/", "review/"))
+            and f != "sync.sh"  # the portal's own copy, identical in every repo: not an example, never tested here
             and Path(f).name not in HELPERS | LIBRARIES and "/lib/" not in f and "example" not in Path(f).name]
 
 

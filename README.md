@@ -210,6 +210,7 @@ which file to create rather than failing part way through a request.
 | [tests](tests/README.md) | The checks, and how to test your own scripts. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Working on the repository: its folders and files (`tools/`, `review/`, `.claude/`, `.github/`, `images/`, `tmp/`, `.gitignore`, `.gitattributes`), and the rules in `CLAUDE.md`. |
 | `LICENSE` | The Apache License 2.0. |
+| `index.html`, `portal.json`, `sync.sh` | The team portal's tile for this repository: the page it serves, the tile's description and example commands, and the portal's own copy of the deploy script (identical in every repo). Not part of the examples. |
 
 ## License and Support
 

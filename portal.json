@@ -1,0 +1,50 @@
+{
+  "id": "securetransport-rest-api-examples",
+  "name": "SecureTransport REST API Examples",
+  "icon": "🔌",
+  "tagline": "Working, tested examples of the SecureTransport 5.5 REST API for automating administration and file transfer set-up.",
+  "description": [
+    "Teams that on-board partners and file transfer flows by hand in the admin GUI make slow, inconsistent changes. The same work can be done through the REST API, but few people start from a working call. This repository gives product managers, support and field engineers a tested example for each part of the API, so a task can be shown, copied or checked in minutes.",
+    "The examples are the same calls in bash with curl, in Windows batch files and in python, covering the Admin API 2.0 resource by resource, the End User API, and larger use cases and product features such as audit of billable transfers. Every example is run offline against a stand-in server in the test suite, and checked against a real lab server.",
+    "All of it is meant for test environments only: several examples change server configuration."
+  ],
+  "highlights": [
+    "Admin API 2.0 covered resource by resource, plus the End User API",
+    "The same example in bash, Windows batch and python",
+    "Use cases and product features, such as the billable transfer audit and a Publish to Account step",
+    "Offline test suite and a check against a real server",
+    "For test environments only"
+  ],
+  "examples": [
+    {
+      "title": "Billable transfers by business unit",
+      "description": "Creates two business units, runs the transfers of 3 users in one and 1 in the other, and prints each unit's billable count against what the rule predicts.",
+      "code": "cd Features/audit-billable-transfers && ./run_business_units.sh"
+    },
+    {
+      "title": "Audit billable transfers",
+      "description": "Runs six transfer scenarios and compares the billable count of each account with what the Admin Guide rule predicts.",
+      "code": "cd Features/audit-billable-transfers && ./00.run_all.sh"
+    },
+    {
+      "title": "Billable count per day",
+      "description": "Reads the billable transfers per day of the three accounts, with GET /logs/transfers?isBillable=true.",
+      "code": "cd Features/audit-billable-transfers && ./billable_GET_report.sh"
+    },
+    {
+      "title": "Run the offline tests",
+      "description": "Runs every example against a stand-in server, with no server or credentials needed.",
+      "code": "./tests/offline/run_all.sh"
+    }
+  ],
+  "tags": [
+    "SecureTransport",
+    "REST API",
+    "automation",
+    "examples"
+  ],
+  "repo_url": "https://github.com/Axway-University-1/securetransport-rest-api-examples",
+  "port": 8102,
+  "app_path": "/",
+  "start_command": "python3 -m http.server $PORT --bind 0.0.0.0"
+}
